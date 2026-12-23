@@ -1,0 +1,771 @@
+```html
+<!DOCTYPE html>
+<html lang="hi-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tafseer Kirana Store — Digital Voice Khata</title>
+  <style>
+    /* Modern Indian Business Theme: Deep Emerald + Warm Saffron/Amber */
+    :root {
+      --emerald-900: #064e3b;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-50: #ecfdf5;
+      --amber-600: #d97706;
+      --amber-500: #f59e0b;
+      --amber-50: #fffbeb;
+      --amber-200: #fde68a;
+      --red-600: #dc2626;
+      --red-50: #fef2f2;
+      --red-200: #fecaca;
+      --bg: #f8faf9;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(6, 78, 59, 0.05);
+      --shadow-md: 0 8px 24px rgba(6, 78, 59, 0.08);
+      --shadow-lg: 0 12px 30px rgba(6, 78, 59, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 12px 12px 36px;
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Header Gradient Banner */
+    .hero-card {
+      background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-700) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px 18px 16px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, rgba(245, 158, 11, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .shop-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fef3c7;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .hero-card h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-meta {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.5;
+    }
+
+    .hero-meta a {
+      color: #fde68a;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .sync-strip {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .sync-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+
+    .sync-pill.ok {
+      background: rgba(16, 185, 129, 0.28);
+      color: #ecfdf5;
+    }
+    .sync-pill.ok::before { background: #34d399; }
+
+    .sync-pill.warn {
+      background: rgba(245, 158, 11, 0.28);
+      color: #fef3c7;
+    }
+    .sync-pill.warn::before { background: #fbbf24; }
+
+    .sync-meta-text {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-left: 6px;
+    }
+
+    .sync-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .hero-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .hero-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .hero-btn:active { transform: scale(0.96); }
+
+    /* Cards Base */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    /* Collapsible Webhook Settings */
+    .webhook-box {
+      display: none;
+      border: 1px solid var(--amber-200);
+      background: var(--amber-50);
+    }
+    .webhook-box.show { display: block; }
+    .webhook-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #92400e;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 8px 0 4px;
+    }
+
+    input[type="url"],
+    input[type="password"],
+    input[type="text"],
+    input[type="number"],
+    input[type="search"] {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus {
+      border-color: var(--emerald-600);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    /* KPI Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card.due-card {
+      border-left: 4px solid var(--red-600);
+    }
+
+    .kpi-card.cust-card {
+      border-left: 4px solid var(--emerald-600);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: -0.5px;
+    }
+
+    .kpi-val.red { color: var(--red-600); }
+    .kpi-val.green { color: var(--emerald-700); }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Voice Entry Panel */
+    .voice-panel {
+      text-align: center;
+      border: 1px solid #d1fae5;
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+      box-shadow: var(--shadow-md);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+    }
+
+    .mic-btn {
+      width: 100%;
+      min-height: 70px;
+      border: 0;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--emerald-700) 0%, var(--emerald-600) 100%);
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    }
+
+    .mic-btn:hover {
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.35);
+    }
+
+    .mic-btn:active {
+      transform: scale(0.98);
+    }
+
+    .mic-btn.listening {
+      background: linear-gradient(135deg, #b91c1c 0%, var(--red-600) 100%);
+      box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55);
+      animation: micPulse 1.4s infinite;
+    }
+
+    .mic-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    .status-text {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      min-height: 20px;
+    }
+
+    .heard-pill {
+      margin-top: 8px;
+      padding: 9px 12px;
+      background: #ffffff;
+      border: 1px dashed #a7f3d0;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--emerald-900);
+    }
+
+    /* Confirmation Gate Box */
+    .confirm-box {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--emerald-600);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 14px;
+      text-align: left;
+      box-shadow: var(--shadow-md);
+    }
+    .confirm-box.show { display: block; }
+
+    .confirm-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--emerald-900);
+      margin-bottom: 10px;
+    }
+
+    .confirm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .c-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .c-pill strong {
+      display: block;
+      font-size: 15px;
+      color: var(--ink);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    /* Buttons */
+    .row-btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-emerald { background: var(--emerald-600); color: #ffffff; }
+    .btn-red { background: var(--red-600); color: #ffffff; }
+    .btn-red-soft { background: var(--red-50); color: var(--red-600); border: 1px solid var(--red-200); }
+    .btn-amber { background: var(--amber-600); color: #ffffff; }
+    .btn-ghost { background: #f1f5f9; color: var(--ink); border: 1px solid var(--border); }
+
+    /* Manual Entry Compact Card */
+    .manual-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .manual-header h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .manual-body {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .manual-body.show { display: block; }
+
+    .manual-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+    }
+
+    /* Search & Action Toolbar */
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-box input {
+      padding-left: 38px;
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tool-btn {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .tool-btn:hover { background: var(--emerald-50); border-color: #a7f3d0; }
+    .tool-btn:active { transform: scale(0.96); }
+
+    /* Customer Ledger List */
+    .ledger-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .customer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.15s ease;
+    }
+
+    .customer-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .cust-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cust-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .cust-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .cust-bal {
+      font-size: 21px;
+      font-weight: 800;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .cust-bal.due { color: var(--red-600); }
+    .cust-bal.clear { color: var(--emerald-600); }
+
+    .cust-bal-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-align: right;
+      display: block;
+      color: var(--muted);
+    }
+
+    .cust-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .mini-btn {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mini-btn:hover { background: #eef2f6; }
+    .mini-btn.wa {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    /* Toggleable Customer History */
+    .cust-history {
+      display: none;
+      margin-top: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12.5px;
+    }
+    .cust-history.show { display: block; }
+
+    .hist-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .hist-row:last-child { border-bottom: 0; }
+    .hist-type.udhaar { color: var(--red-600); font-weight: 700; }
+    .hist-type.jama { color: var(--emerald-600); font-weight: 700; }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--emerald-900);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 22px;
+      padding: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi-val { font-size: 24px; }
+      .confirm-grid { grid-template-columns: 1fr; }
+      .manual-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .hero-card {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        border: 1px solid #ccc;
+      }
+      .hero-meta, .hero-meta a { color: #333333 !important; }
+      .sync-strip,
+      .webhook-box,
+      .voice-panel,
+      .manual-card,
+      .search-box,
+      .toolbar,
+      .cust-actions,
+      .toast { display: none !important; }
+      .cust-history { display: block !important; }
+      .customer-card, .kpi-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header Banner Card -->
+    <header class="hero-card">
+      <div class="hero-top">
+        <div>
+          <span class="shop-badge">Digital Voice Khata</span>
+          <h1>Tafseer Kirana Store</h1>
+          <p class="hero-meta">
+            Owner: <strong>Tafseer Ahmad</strong> • 📞 <a href="tel:+916396991133">6396991133</a><br />
+            Near Moti Masjid, Town Richha, Baheri, Dist. Bareilly, UP (PIN 243201)
+          </p>
+        </div>
+      </div>
+
+      <div class="sync-strip">
+        <div>
+          <span class="sync-pill" id="syncBadge">Sheet Sync: Not Set</span>
+          <span class="sync-meta-text" id="syncMeta"></span>
+        </div>
+        <div class="sync-actions">
+          <button class="hero-btn" type="button" id="syncNowBtn">☁️ Sync Now</button>
+          <button class="hero-btn" type="button" id="toggleWebhookBtn">⚙️ Sheet URL</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Collapsible Google Apps Script Webhook Settings -->
+    <section class="card webhook-box" id="webhookBox">
+      <div class="webhook-title">🔐 Google Apps Script Sync Settings</div>
+      <label class="field-label" for="webhookInput">Web App URL (/exec)</label>
+      <input type="url" id="webhookInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      <label class="field-label" for="tokenInput">Secret Token (WEBHOOK_TOKEN)</label>
+      <input type="password" id="tokenInput" placeholder="Apna secret token daalein" autocomplete="off" />
+      <div class="row-btns">
+        <button class="btn btn-amber" type="button" id="saveWebhookBtn">💾 Save & Test</button>
+        <button class="btn btn-ghost" type="button" id="clearWebhookBtn">Clear</button>
+      </div>
+    </section>
+
+    <!-- KPI Summary Row -->
+    <section class="kpi-grid">
+      <div class="kpi-card due-card">
+        <div class="kpi-label">Kul Baaki Udhaari</div>
+        <div class="kpi-val red" id="totalDue">₹0</div>
+        <div class="kpi-sub" id="totalDueSub">Sabhi grahakon ka kul baaki</div>
+      </div>
+      <div class="kpi-card cust-card">
+        <div class="kpi-label">Active Grahak</div>
+        <div class="kpi-val green" id="totalCustomers">0</div>
+        <div class="kpi-sub" id="pendingSyncSub">0 pending sync</div>
+      </div>
+    </section>
+
+    <!-- Voice Entry Panel -->
+    <section class="card voice-panel">
+      <button class="mic-btn" id="micBtn" type="button">🎤 Bol Kar Entry Karein</button>
+      <div class="status-text" id="status">Mic dabayein aur bolein: "Ramesh ka 450 udhaar" ya "Ramesh ne 200 diye"</div>
+      <div class="heard-pill" id="heardText">Sunaa hua: —</div>
+
+      <!-- Confirmation Gate -->
+      <div class="confirm-box" id="confirmBox">
+        <div class="confirm-title">Kya yeh entry sahi hai?</div>
+        <div class="confirm-grid">
+          <div class="c-pill">Naam<strong id="pName">—</strong></div>
+          <div class="c-pill">Hisab<strong id="pType">—</strong></div>
+          <div class="c-pill">Raqam<strong id="pAmt">—</strong></div>
+        </div>
+        <div class="row-btns">
+          <button class="btn btn-emerald" id="saveEntryBtn" type="button">✅ Haan, Save Karo</button>
+          <button class="btn btn-red-soft" id="cancelEntryBtn" type="button">❌ Galat Hai</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Collapsible Manual Entry Form -->
+    <section class="card manual-card">
+      <div class="manual-header" id="manualToggle">
+        <h2>✍️ Manual Entry (Type Karke)</h2>
+        <span id="manualArrow" style="font-size:13px; color:var(--muted); font-weight:700;">▼ Kholein</span
